@@ -207,6 +207,10 @@
   .alertstep b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
   .alertstep strong{color:var(--ink)}
   .alertbox .cta-row{margin-top:18px}
+  .alertbox .btn-call{position:relative;box-shadow:0 0 16px rgba(220,38,38,.45)}
+  .alertbox .btn-call::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid #ff4d4d;box-shadow:0 0 22px 4px rgba(255,45,45,.6);opacity:.6;pointer-events:none;animation:neonBlink 1.8s ease-in-out infinite}
+  @keyframes neonBlink{0%,100%{opacity:.35;transform:scale(.98)}50%{opacity:1;transform:scale(1.03)}}
+  @media (prefers-reduced-motion: reduce){.alertbox .btn-call::after{animation:none;opacity:.6}}
   @media(max-width:768px){.alertbox{padding:20px 16px}}
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
