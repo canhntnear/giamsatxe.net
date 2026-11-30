@@ -24,7 +24,7 @@
 - Kiểm tra tín hiệu truyền dữ liệu về máy chủ Cục CSGT
 - Xử lý mất kết nối, mất tín hiệu GPS/4G trên thiết bị Viview DV4G
 - Cấp lại tài khoản giám sát trên App/Web
-- Gia hạn SIM 4G + gói máy chủ hợp chuẩn QCVN 06:2024/BCA
+- Gia hạn SIM 4G + phí bản quyền sử dụng phần mềm giám sát xe GPS hợp chuẩn QCVN 06:2024/BCA
 - Bảo hành camera ghi hình người lái xe
 
 ## Thiết bị liên quan

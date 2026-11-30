@@ -24,7 +24,7 @@
 
 ## Số này hỗ trợ việc gì
 
-- Gia hạn SIM 4G + gói máy chủ giám sát hành trình
+- Gia hạn SIM 4G + phí bản quyền sử dụng phần mềm giám sát xe GPS
 - Nhắc hạn dịch vụ trước kỳ đăng kiểm, xin phù hiệu
 - Kiểm tra hạn sử dụng dịch vụ theo từng biển số xe
 - Phân phối thiết bị Điện tử TCT (TCT4G, CAM4G-02), hợp chuẩn QCVN 06:2024/BCA
