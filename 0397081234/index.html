@@ -136,6 +136,10 @@
   .formats span{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:8px}
   /* Hàng định dạng số: giữ trong HTML cho công cụ tìm kiếm đọc, ẩn khỏi giao diện */
   .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+  .skip-link{position:fixed;left:16px;top:12px;z-index:200;background:#ffd166;color:#1a1206;font-weight:800;padding:12px 16px;border-radius:10px;transform:translateY(-320%);transition:transform .2s ease}
+  .skip-link:focus-visible{transform:translateY(0)}
+  :where(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #0e7490;outline-offset:3px}
+  .checker-label{flex-basis:100%;font-weight:700}
   /* Thanh tiến trình cuộn (scrollytelling) */
   .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--teal-bright);transform:scaleX(0);transform-origin:0 50%;z-index:100;will-change:transform;pointer-events:none}
   /* Thẻ số ghim cố định khi cuộn trong hero (màn hình rộng) */
@@ -216,9 +220,9 @@
   .alertstep strong{color:var(--ink)}
   .alertbox .cta-row{margin-top:18px}
   .alertbox .btn-call{position:relative;box-shadow:0 0 16px rgba(220,38,38,.45)}
-  .alertbox .btn-call::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid #ff4d4d;box-shadow:0 0 22px 4px rgba(255,45,45,.6);opacity:.6;pointer-events:none;animation:neonBlink 1.8s ease-in-out infinite}
-  @keyframes neonBlink{0%,100%{opacity:.35;transform:scale(.98)}50%{opacity:1;transform:scale(1.03)}}
-  @media (prefers-reduced-motion: reduce){.alertbox .btn-call::after{animation:none;opacity:.6}}
+  .alertbox .btn-call::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid #ff4d4d;box-shadow:0 0 22px 4px rgba(255,45,45,.6);opacity:.6;pointer-events:none}
+  @keyframes neonBlink{0%{opacity:.35;transform:scale(.98)}50%{opacity:1;transform:scale(1.03)}100%{opacity:.85;transform:scale(1)}}
+  @media (prefers-reduced-motion: no-preference){.alertbox .btn-call::after{animation:neonBlink 1.8s ease-in-out 2 forwards}}
   @media(max-width:768px){.alertbox{padding:20px 16px}}
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -303,6 +307,7 @@
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -357,7 +362,7 @@
   <div class="hero-wave"></div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 
   <section aria-labelledby="canhbao">
     <div class="alertbox">
@@ -460,7 +465,8 @@
       <h3 id="kiemtra">Tự kiểm tra một số điện thoại có phải của Vạn Phú Khánh không</h3>
       <p>Dán số điện thoại vừa gọi cho bạn vào đây (ví dụ: 0397.081.234, +84 397 081 234, 0084 397 081 234, 397 081 234…). Công cụ so khớp ngay trên trình duyệt của bạn, không gửi dữ liệu đi đâu.</p>
       <div class="checker-row">
-        <input id="checkInput" type="tel" inputmode="tel" placeholder="Nhập số điện thoại cần kiểm tra…" aria-label="Số điện thoại cần kiểm tra" />
+        <label class="checker-label" for="checkInput">Số điện thoại cần kiểm tra</label>
+        <input id="checkInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại cần kiểm tra…" />
         <button type="button" id="checkBtn">Kiểm tra</button>
       </div>
       <div class="check-result" id="checkResult" role="status" aria-live="polite"></div>
@@ -496,8 +502,8 @@
     </div>
   </section>
 
-  <section aria-labelledby="xac-minh" id="xac-minh">
-    <h2>Cách xác minh cuộc gọi từ 0397 08 12 34 là thật</h2>
+  <section aria-labelledby="xac-minh">
+    <h2 id="xac-minh">Cách xác minh cuộc gọi từ 0397 08 12 34 là thật</h2>
     <p class="sec-intro">Để yên tâm tuyệt đối, bạn có thể tự đối chiếu trong chưa đầy 1 phút:</p>
     <div class="steps">
       <div class="step"><b class="num">1</b><h3>Đối chiếu trên trang đăng nhập dinhvi.khanhhoa.vn</h3><p>Mở <strong>dinhvi.khanhhoa.vn</strong> — cuối trang đăng nhập ghi rõ: “Gia hạn dịch vụ: 0397.081.234” (cùng Tổng đài CSKH 1900 6451).</p></div>
