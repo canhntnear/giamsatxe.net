@@ -379,7 +379,7 @@
   <section aria-labelledby="kiemtra">
     <div class="checker">
       <h3 id="kiemtra">Tự kiểm tra một số điện thoại có phải của Vạn Phú Khánh không</h3>
-      <p>Dán số điện thoại vừa gọi cho bạn vào đây (ví dụ: 0397.081.234, +84 397 081 234…). Công cụ so khớp ngay trên trình duyệt của bạn, không gửi dữ liệu đi đâu.</p>
+      <p>Dán số điện thoại vừa gọi cho bạn vào đây (ví dụ: 0397.081.234, +84 397 081 234, 0084 397 081 234, 397 081 234…). Công cụ so khớp ngay trên trình duyệt của bạn, không gửi dữ liệu đi đâu.</p>
       <div class="checker-row">
         <input id="checkInput" type="tel" inputmode="tel" placeholder="Nhập số điện thoại cần kiểm tra…" aria-label="Số điện thoại cần kiểm tra" />
         <button type="button" id="checkBtn">Kiểm tra</button>
@@ -555,12 +555,16 @@
 
   function normalize(v){
     var d = (v || '').replace(/\D/g, '');
-    if (d.indexOf('84') === 0 && d.length >= 11) d = '0' + d.slice(2);
+    if (d.indexOf('00') === 0) d = d.slice(2); /* 0084 397 081 234 -> 84397081234 */
+    if (d.indexOf('84') === 0 && d.length >= 11) d = '0' + d.slice(2); /* +84 397 081 234 -> 0397081234 */
+    if (d.length === 9) d = '0' + d; /* 397 081 234 (thieu so 0 dau) -> 0397081234 */
     return d;
   }
   var OFFICIAL = {
     '0397081234': 'Đây ĐÚNG là số gia hạn dịch vụ & phân phối thiết bị chính thức của Vạn Phú Khánh GPS (trang này). Bạn có thể yên tâm nghe máy, gọi lại hoặc nhắn Zalo số này để gia hạn dịch vụ hoặc tư vấn thiết bị TCT.',
-    '0585114114': 'Đây ĐÚNG là hotline chính của Vạn Phú Khánh GPS — chuyên tư vấn, báo giá và lắp đặt mới. Cả hai số 0585 114 114 và 0397 08 12 34 đều thuộc Vạn Phú Khánh.'
+    '0585114114': 'Đây ĐÚNG là hotline chính của Vạn Phú Khánh GPS — chuyên tư vấn, báo giá và lắp đặt mới. Cả hai số 0585 114 114 và 0397 08 12 34 đều thuộc Vạn Phú Khánh.',
+    '19006451': 'Đây ĐÚNG là Tổng đài CSKH (24/7) 1900 6451 của Vạn Phú Khánh / Điện tử TCT — số này cũng được công bố trên trang đăng nhập dinhvi.khanhhoa.vn.',
+    '0971991110': 'Đây ĐÚNG là số Góp ý dịch vụ 0971 99 11 10 của Vạn Phú Khánh — số này cũng được công bố trên trang đăng nhập dinhvi.khanhhoa.vn.'
   };
   var result = document.getElementById('checkResult');
   function runCheck(){
@@ -576,7 +580,7 @@
       result.textContent = '✓ ' + OFFICIAL[d];
     } else {
       result.className = 'check-result show warn';
-      result.textContent = '⚠ Số ' + v.trim() + ' KHÔNG nằm trong danh sách số chính thức của Vạn Phú Khánh GPS (chỉ có 0397 08 12 34 và 0585 114 114). Hãy thận trọng, không cung cấp OTP/mật khẩu và gọi 0585 114 114 để xác minh nếu người gọi tự xưng là Vạn Phú Khánh.';
+      result.textContent = '⚠ Số ' + v.trim() + ' KHÔNG nằm trong danh sách số chính thức của Vạn Phú Khánh GPS (chỉ có 0397 08 12 34, 0585 114 114, 1900 6451 và 0971 99 11 10). Hãy thận trọng, không cung cấp OTP/mật khẩu và gọi 0585 114 114 để xác minh nếu người gọi tự xưng là Vạn Phú Khánh.';
     }
   }
   document.getElementById('checkBtn').addEventListener('click', runCheck);
