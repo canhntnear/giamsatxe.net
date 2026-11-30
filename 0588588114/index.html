@@ -124,6 +124,12 @@
   .hero p.lead strong{color:#fff}
   .formats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
   .formats span{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:8px}
+  /* Hàng định dạng số: giữ trong HTML cho công cụ tìm kiếm đọc, ẩn khỏi giao diện */
+  .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+  /* Thanh tiến trình cuộn (scrollytelling) */
+  .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--teal-bright);transform:scaleX(0);transform-origin:0 50%;z-index:100;will-change:transform;pointer-events:none}
+  /* Thẻ số ghim cố định khi cuộn trong hero (màn hình rộng) */
+  @media(min-width:841px){.numcard{position:sticky;top:20px}}
   .cta-row{display:flex;flex-wrap:wrap;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn svg{flex:none}
@@ -235,6 +241,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <div class="topstrip">
   <div class="wrap">
     <span>Trang xác thực số điện thoại chính thức — <strong style="color:#fff">Vạn Phú Khánh GPS</strong></span>
@@ -252,7 +260,7 @@
         </span>
         <h1>Số điện thoại <span class="hl">0588 588 114</span> là của Vạn Phú Khánh GPS</h1>
         <p class="lead">Nếu bạn tìm <strong>0588588114</strong> trên Google vì vừa nhận được cuộc gọi hoặc tin nhắn Zalo từ số này: đây là <strong>số kỹ thuật &amp; gia hạn chính thức</strong> của <strong>Vạn Phú Khánh GPS (GIAMSATXE.NET)</strong> — đơn vị lắp đặt thiết bị giám sát hành trình <strong>Viview</strong> tại Khánh Hòa. Số này được công bố công khai trên cả hai website vanphukhanh.com và giamsatxe.net.</p>
-        <div class="formats" aria-label="Các cách viết của số điện thoại">
+        <div class="formats visually-hidden" aria-label="Các cách viết của số điện thoại">
           <span>0588588114</span><span>0588 588 114</span><span>0588.588.114</span><span>+84 588 588 114</span><span>+84588588114</span>
         </div>
         <div class="cta-row">
@@ -539,6 +547,91 @@
   }
   document.getElementById('checkBtn').addEventListener('click', runCheck);
   document.getElementById('checkInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') runCheck(); });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+/* Scrollytelling: Lenis smooth scroll + GSAP ScrollTrigger (scrub) — chỉ chạy khi thư viện tải được và người dùng không chọn giảm chuyển động. Không có thư viện thì trang vẫn đọc/gọi bình thường. */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    document.documentElement.style.scrollBehavior = 'auto';
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    /* Neo trong trang cuộn mượt bằng Lenis */
+    var anchors = document.querySelectorAll('a[href^="#"]');
+    for (var i = 0; i < anchors.length; i++) {
+      anchors[i].addEventListener('click', function(e){
+        var id = this.getAttribute('href');
+        if (id && id.length > 1) {
+          var t = document.querySelector(id);
+          if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -12 }); }
+        }
+      });
+    }
+  }
+
+  /* Thanh tiến trình cuộn cố định trên cùng, chạy 0 → 1 theo vị trí cuộn */
+  gsap.to('#scrollProgress', {
+    scaleX: 1, ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 }
+  });
+
+  function buildReveals(riseY) {
+    /* Tiêu đề + đoạn mở đầu mỗi chương: mờ dần hiện theo cuộn */
+    gsap.utils.toArray('main section h2, main .sec-intro').forEach(function(el){
+      gsap.fromTo(el, { y: riseY, opacity: 0 }, {
+        y: 0, opacity: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 68%', scrub: 1 }
+      });
+    });
+    /* Các lưới thẻ: hiện lần lượt (stagger) đồng bộ tốc độ cuộn */
+    gsap.utils.toArray('.grid2, .grid3, .vs, .steps, .dd, .offlinks').forEach(function(grid){
+      gsap.fromTo(grid.children, { y: riseY + 8, opacity: 0 }, {
+        y: 0, opacity: 1, ease: 'power2.out', stagger: 0.12,
+        scrollTrigger: { trigger: grid, start: 'top 88%', end: 'top 48%', scrub: 1 }
+      });
+    });
+    /* Khối kiểm tra số + từng câu FAQ */
+    gsap.utils.toArray('.checker, main details').forEach(function(el){
+      gsap.fromTo(el, { y: riseY, opacity: 0 }, {
+        y: 0, opacity: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 72%', scrub: 1 }
+      });
+    });
+  }
+
+  var mm = gsap.matchMedia();
+  /* Desktop: thẻ số là sân khấu ghim (sticky), chữ hero thị sai nhẹ khi cuộn qua */
+  mm.add('(min-width: 769px)', function(){
+    gsap.from(['.hero .verified', '.hero h1', '.hero .lead', '.hero .cta-row'], {
+      y: 26, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out', clearProps: 'transform,opacity'
+    });
+    gsap.from('.numcard', {
+      y: 34, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out', clearProps: 'transform,opacity'
+    });
+    gsap.to('.hero-grid > div:first-child', {
+      y: 24, opacity: 0.35, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+    buildReveals(26);
+  });
+  /* Mobile (<768px): bố cục xếp chồng, chuyển động gọn hơn cho cảm ứng */
+  mm.add('(max-width: 768px)', function(){
+    gsap.from(['.hero .verified', '.hero h1', '.hero .lead', '.hero .cta-row', '.numcard'], {
+      y: 18, opacity: 0, duration: 0.65, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity'
+    });
+    buildReveals(16);
+  });
 })();
 </script>
 </body>
