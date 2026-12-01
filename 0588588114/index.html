@@ -427,7 +427,7 @@
   <section aria-labelledby="kiemtra">
     <div class="checker">
       <h3 id="kiemtra">Tự kiểm tra một số điện thoại có phải của Vạn Phú Khánh không</h3>
-      <p>Dán số điện thoại vừa gọi cho bạn vào đây (ví dụ: 0588.588.114, +84 588 588 114…). Công cụ so khớp ngay trên trình duyệt của bạn, không gửi dữ liệu đi đâu.</p>
+      <p>Dán số điện thoại vừa gọi cho bạn vào đây (ví dụ: 0588.588.114, +84 588 588 114, 0084 588 588 114, 588 588 114…). Công cụ so khớp ngay trên trình duyệt của bạn, không gửi dữ liệu đi đâu.</p>
       <div class="checker-row">
         <label class="checker-label" for="checkInput">Số điện thoại cần kiểm tra</label>
         <input id="checkInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại cần kiểm tra…" />
@@ -607,7 +607,9 @@
 
   function normalize(v){
     var d = (v || '').replace(/\D/g, '');
-    if (d.indexOf('84') === 0 && d.length >= 11) d = '0' + d.slice(2);
+    if (d.indexOf('00') === 0) d = d.slice(2); /* 0084 588 588 114 -> 84588588114 */
+    if (d.indexOf('84') === 0 && d.length >= 11) d = '0' + d.slice(2); /* +84 588 588 114 -> 0588588114 */
+    if (d.length === 9) d = '0' + d; /* 588 588 114 (thieu so 0 dau) -> 0588588114 */
     return d;
   }
   var OFFICIAL = {
