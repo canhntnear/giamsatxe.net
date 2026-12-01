@@ -287,6 +287,8 @@
       justify-content: center;
       align-items: center;
       transition: opacity 0.3s ease;
+      transform: scale(var(--drum-scale, 1));
+      will-change: transform;
     }
     body[data-drum-mode="hidden"] .bg-pattern-corner {
       opacity: 0;
@@ -349,7 +351,7 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
 
-    /* Mặt Trống Đồng Neon — xoay nhẹ + phóng to x1.3 khi cuộn trang */
+    /* Mặt Trống Đồng Neon — xoay chậm ngược chiều kim đồng hồ (liên tục), phóng to x1.3 khi cuộn trang */
     .bg-trongdong {
       position: absolute;
       width: 82%;
@@ -362,9 +364,15 @@
       background-size: contain;
       opacity: var(--drum-opacity);
       filter: drop-shadow(0 0 18px rgba(255, 180, 0, 0.65)) drop-shadow(0 0 32px rgba(56, 189, 248, 0.35));
-      transform: rotate(var(--drum-rot, 0deg)) scale(var(--drum-scale, 1));
+      animation: drumSpinCCW 60s linear infinite;
       will-change: transform;
-      animation: none !important;
+    }
+
+    @keyframes drumSpinCCW {
+      to { transform: rotate(-360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-trongdong { animation: none; }
     }
 
     @keyframes neonBreath {
@@ -2131,7 +2139,7 @@
 </head>
 <body data-drum-mode="normal">
 
-<!-- ================= HIỆU ỨNG TRỐNG ĐỒNG NEON (XOAY NHẸ + PHÓNG TO x1.3 KHI CUỘN TRANG) ================= -->
+<!-- ================= HIỆU ỨNG TRỐNG ĐỒNG NEON (XOAY CHẬM NGƯỢC CHIỀU KIM ĐỒNG HỒ + PHÓNG TO x1.3 KHI CUỘN TRANG) ================= -->
 <div class="bg-pattern-corner corner-top-left" aria-hidden="true">
   <div class="bg-neon-aura"></div>
   <div class="bg-neon-ring"></div>
@@ -3824,7 +3832,7 @@
   });
 </script>
 <script>
-  /* Trống Đồng Neon: xoay nhẹ + phóng to x1.3 theo tiến trình cuộn trang (0% ở đầu trang, 100% ở cuối trang) */
+  /* Trống Đồng Neon: phóng to x1.3 theo tiến trình cuộn trang (0% ở đầu trang, 100% ở cuối trang); xoay chậm ngược chiều kim đồng hồ chạy bằng CSS animation */
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var doc = document.documentElement;
@@ -3833,7 +3841,6 @@
       ticking = false;
       var max = doc.scrollHeight - window.innerHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      doc.style.setProperty('--drum-rot', (p * 360).toFixed(1) + 'deg');
       doc.style.setProperty('--drum-scale', (1 + p * 0.3).toFixed(3));
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
