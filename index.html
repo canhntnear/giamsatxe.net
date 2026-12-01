@@ -348,7 +348,7 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
 
-    /* Mặt Trống Đồng ĐỨNG YÊN (KHÔNG XOAY) */
+    /* Mặt Trống Đồng Neon — xoay nhẹ + phóng to x1.3 khi cuộn trang */
     .bg-trongdong {
       position: absolute;
       width: 82%;
@@ -361,7 +361,8 @@
       background-size: contain;
       opacity: var(--drum-opacity);
       filter: drop-shadow(0 0 18px rgba(255, 180, 0, 0.65)) drop-shadow(0 0 32px rgba(56, 189, 248, 0.35));
-      transform: none !important;
+      transform: rotate(var(--drum-rot, 0deg)) scale(var(--drum-scale, 1));
+      will-change: transform;
       animation: none !important;
     }
 
@@ -2191,7 +2192,7 @@
 </head>
 <body data-drum-mode="normal">
 
-<!-- ================= HIỆU ỨNG TRỐNG ĐỒNG NEON (ĐỨNG YÊN KHÔNG XOAY) ================= -->
+<!-- ================= HIỆU ỨNG TRỐNG ĐỒNG NEON (XOAY NHẸ + PHÓNG TO x1.3 KHI CUỘN TRANG) ================= -->
 <div class="bg-pattern-corner corner-top-left" aria-hidden="true">
   <div class="bg-neon-aura"></div>
   <div class="bg-neon-ring"></div>
@@ -3939,6 +3940,25 @@
     // Initialize poster frame at t = 0
     renderFilm(0);
   });
+</script>
+<script>
+  /* Trống Đồng Neon: xoay nhẹ + phóng to x1.3 theo tiến trình cuộn trang (0% ở đầu trang, 100% ở cuối trang) */
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var doc = document.documentElement;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      doc.style.setProperty('--drum-rot', (p * 360).toFixed(1) + 'deg');
+      doc.style.setProperty('--drum-scale', (1 + p * 0.3).toFixed(3));
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
 </script>
 </body>
 </html>
