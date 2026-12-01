@@ -221,7 +221,7 @@
       --line: rgba(148, 163, 184, 0.2);
       --line-strong: rgba(56, 189, 248, 0.34);
       --green: #22c55e;
-      --red: #ef4444;
+      --red: #dc2626;
       --r: 10px;
       --wrap: 1200px;
       --drum-opacity: 0.42;
@@ -271,9 +271,10 @@
     a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
     svg { display: block; flex-shrink: 0; }
     button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
     .ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-    section[id] { scroll-margin-top: 76px; }
+    section[id] { scroll-margin-top: 84px; }
 
     /* ==========================================================================
        HIỆU ỨNG TRỐNG ĐỒNG ĐÔNG SƠN & NEON (ĐỨNG YÊN KHÔNG XOAY)
@@ -475,6 +476,7 @@
       display: flex;
       align-items: stretch;
       justify-content: space-between;
+      max-width: 1440px;
       height: 74px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -500,6 +502,7 @@
       display: flex;
       align-items: center;
       padding: 0 15px;
+      white-space: nowrap;
       font-size: 14px;
       font-weight: 600;
       color: #dbe4f3;
@@ -528,6 +531,7 @@
     }
     .h-phone small {
       display: block;
+      white-space: nowrap;
       font-size: 11px;
       color: #94a3b8;
       text-transform: uppercase;
@@ -1160,7 +1164,7 @@
     .p .num {
       font-size: 42px;
       font-weight: 900;
-      color: rgba(148, 163, 184, 0.38);
+      color: #94a3b8;
       line-height: 1;
       letter-spacing: -1px;
       transition: color 0.2s ease;
@@ -1259,7 +1263,7 @@
       margin-bottom: 20px;
       box-shadow: 0 8px 20px rgba(255, 180, 0, 0.3);
     }
-    .s h4 { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .s h3 { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 6px; }
     .s p { font-size: 14px; color: #cbd5e1; }
 
     /* ================= Native <details> FAQ Accordion (AI & SEO Optimized) ================= */
@@ -1486,78 +1490,14 @@
       padding: 28px 0;
     }
     footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    footer .note { max-width: 580px; color: #64748b; }
+    footer .note { max-width: 580px; color: #94a3b8; }
 
     .m-bar { display: none; }
 
-    /* ==========================================================================
-       BAOYU-DESIGN IN-PAGE TWEAKS PANEL (VARIANT & KNOB CONTROLS)
-       ========================================================================== */
-    .tweaks-wrap {
-      position: fixed;
-      left: 16px;
-      bottom: 16px;
-      z-index: 90;
-      font-size: 12.5px;
-    }
-    .tweaks-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 99px;
-      background: rgba(6, 20, 46, 0.92);
-      color: #fff;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tweaks-toggle:hover { border-color: var(--amber); color: var(--amber); }
-    .tweaks-panel {
-      position: absolute;
-      left: 0;
-      bottom: 48px;
-      width: 270px;
-      background: rgba(6, 20, 46, 0.96);
-      color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(16px);
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .tweaks-panel.open { display: flex; }
-    .tweaks-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--amber);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .tweak-group label {
-      display: block;
-      font-size: 11.5px;
-      color: #cbd5e1;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .tweak-group select {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #0a1f44;
-      color: #fff;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      font-size: 12px;
-      font-weight: 600;
+    /* ================= Header: giữ nav 1 dòng tới 1500px, dưới đó dùng burger ================= */
+    @media (max-width: 1500px) {
+      nav { display: none; }
+      .burger { display: grid; }
     }
 
     /* ================= Responsive Tablet ================= */
@@ -1666,7 +1606,6 @@
       .ln b { font-size: 18px; }
       .band .wrap { flex-direction: column; align-items: stretch; text-align: left; }
       .band h3 { font-size: 18px; }
-      .tweaks-wrap { bottom: 68px; left: 12px; }
       .m-bar {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -2263,7 +2202,7 @@
       </div>
     </a>
     <nav aria-label="Điều hướng chính">
-      <a href="#video-gioi-thieu">Video dịch vụ</a>
+      <a href="#video-gioi-thieu">Giới thiệu</a>
       <a href="#tra-cuu">Tra cứu nhanh</a>
       <a href="#giai-phap">Giải pháp</a>
       <a href="#san-pham">Thiết bị</a>
@@ -2294,7 +2233,7 @@
     <button type="button" id="drawerCloseBtn" aria-label="Đóng menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <ol>
-    <li><a href="#video-gioi-thieu" class="js-drawer-link"><span>Video giới thiệu dịch vụ (49s)</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#video-gioi-thieu" class="js-drawer-link"><span>Giới thiệu dịch vụ (49 giây)</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     <li><a href="#tra-cuu" class="js-drawer-link"><span>Tra cứu nhanh quy định &amp; thiết bị</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     <li><a href="#giai-phap" class="js-drawer-link"><span>Giải pháp công nghệ</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     <li><a href="#san-pham" class="js-drawer-link"><span>Thiết bị giám sát xe</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -2320,7 +2259,7 @@
       <p class="lead">Hệ thống <strong>giám sát xe trực tuyến GIAMSATXE.NET</strong> tích hợp định vị GPS 4G, camera ghi nhận hình ảnh người lái xe và khoang hành khách. Tự động truyền dữ liệu hành trình về máy chủ Cục CSGT theo thời gian thực.</p>
       <div class="ctas">
         <a href="tel:0585114114" class="btn btn-amber"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Gọi 0585.114.114</a>
-        <a href="#video-gioi-thieu" class="btn btn-line" id="heroWatchVideoBtn"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Xem Video Dịch Vụ (49s)</a>
+        <a href="#video-gioi-thieu" class="btn btn-line" id="heroWatchVideoBtn"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Xem Giới Thiệu (49 Giây)</a>
         <a href="#san-pham" class="btn btn-line">Xem thiết bị<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -2334,14 +2273,14 @@
             <button type="button" class="c-tab" data-view="osm" role="tab" aria-selected="false">Bản đồ Nha Trang</button>
             <button type="button" class="c-tab" data-view="cam" role="tab" aria-selected="false">Camera AI Cabin</button>
           </div>
-          <span class="c-live">Live 4G &bull; CSGT</span>
+          <span class="c-live">Mô phỏng trực quan</span>
         </div>
 
         <div class="c-body">
           <div class="c-map">
             <div class="c-hud-top">
               <span class="c-hud-tag">GPS: <b>12.2388°N, 109.1967°E</b></span>
-              <span class="c-hud-tag">Chuẩn: <b>QCVN 06:2024</b></span>
+              <span class="c-hud-tag">Chuẩn: <b>QCVN 06:2024/BCA</b></span>
             </div>
 
             <!-- VIEW 1: BẢN ĐỒ RADAR SỐ XE CHẠY MƯỢT -->
@@ -2349,29 +2288,29 @@
               <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice">
                 <rect width="320" height="300" fill="#041026"/>
                 <!-- Lưới tọa độ bản đồ số -->
-                <g stroke="#0b2147" stroke-width="1" opacity="0.7">
+                <g stroke="#14315c" stroke-width="1" opacity="0.7">
                   <path d="M0 50 H320 M0 100 H320 M0 150 H320 M0 200 H320 M0 250 H320"/>
                   <path d="M50 0 V300 M100 0 V300 M150 0 V300 M200 0 V300 M250 0 V300 M300 0 V300"/>
                 </g>
                 <!-- Các trục đường giao thông chính tại Nha Trang - Khánh Hòa -->
-                <g stroke="#102a56" stroke-width="11" fill="none" stroke-linecap="round">
+                <g stroke="#1e3a5f" stroke-width="11" fill="none" stroke-linecap="round">
                   <path d="M-10 70 L330 100"/>
                   <path d="M60 -10 L85 310"/>
                   <path d="M-10 190 L330 165"/>
                   <path d="M215 -10 L200 310"/>
                 </g>
-                <g stroke="#0d2246" stroke-width="4" fill="none">
+                <g stroke="#16324f" stroke-width="4" fill="none">
                   <path d="M-10 128 L330 136"/>
                   <path d="M148 -10 L140 310"/>
                   <path d="M270 -10 L280 310"/>
                 </g>
 
                 <!-- Tuyến đường phụ (Xe tải 79C-245.67 đang chạy) -->
-                <path id="route-truck" d="M-15 190 L85 183 L205 174 L335 165" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.35" fill="none"/>
+                <path id="route-truck" d="M-15 190 L85 183 L205 174 L335 165" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.6" fill="none"/>
                 <path class="route-flow-cyan" d="M-15 190 L85 183 L205 174 L335 165" stroke="#38bdf8" stroke-width="2" fill="none"/>
 
                 <!-- Tuyến đường chính QL1A (Xe khách 79B-012.34 đang chạy) -->
-                <path id="route-main" d="M30 285 L72 190 L140 150 L148 100 L210 82 L295 28" stroke="#ffb400" stroke-width="4" stroke-opacity="0.28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="route-main" d="M30 285 L72 190 L140 150 L148 100 L210 82 L295 28" stroke="#ffb400" stroke-width="4" stroke-opacity="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 <path class="route-glow route-flow" d="M30 285 L72 190 L140 150 L148 100 L210 82 L295 28" stroke="#ffb400" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
                 <!-- Điểm xuất phát & đích trên lộ trình -->
@@ -2383,27 +2322,27 @@
 
                 <!-- Xe dừng đỗ: 79B-098.21 -->
                 <g transform="translate(232 212) rotate(180)">
-                  <use href="#car" transform="scale(0.92)" style="color:#94a3b8"/>
+                  <use href="#car" transform="scale(1.05)" style="color:#94a3b8"/>
                 </g>
 
                 <!-- Xe cảnh báo cabin: 79B-310.05 -->
                 <g transform="translate(74 84)">
                   <circle class="veh-pulse" r="20" fill="#ef4444"/>
                   <circle r="13" fill="#ef4444" opacity="0.28"/>
-                  <use href="#car" transform="rotate(84) scale(0.95)" style="color:#ef4444"/>
+                  <use href="#car" transform="rotate(84) scale(1.05)" style="color:#ef4444"/>
                   <g transform="translate(0, -18)">
-                    <rect x="-28" y="-8" width="56" height="14" rx="3" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1"/>
-                    <text x="0" y="2" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">79B-310.05</text>
+                    <rect x="-32" y="-8" width="64" height="14" rx="3" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1"/>
+                    <text x="0" y="2" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">79B-310.05</text>
                   </g>
                 </g>
 
                 <!-- XE 2 ĐANG CHẠY: Xe tải 79C-245.67 -->
                 <g>
                   <circle r="15" fill="#22c55e" opacity="0.2"/>
-                  <use href="#car" transform="scale(0.96)" style="color:#22c55e"/>
+                  <use href="#car" transform="scale(1.1)" style="color:#22c55e"/>
                   <g transform="translate(0, -18)">
-                    <rect x="-28" y="-8" width="56" height="14" rx="3" fill="#06142e" stroke="#22c55e" stroke-width="1"/>
-                    <text x="0" y="2" text-anchor="middle" font-size="8" font-weight="800" fill="#4ade80">79C-245.67</text>
+                    <rect x="-32" y="-8" width="64" height="14" rx="3" fill="#06142e" stroke="#22c55e" stroke-width="1"/>
+                    <text x="0" y="2" text-anchor="middle" font-size="9" font-weight="800" fill="#4ade80">79C-245.67</text>
                   </g>
                   <animateMotion id="animTruck" dur="15s" repeatCount="indefinite" rotate="auto">
                     <mpath href="#route-truck"/>
@@ -2414,10 +2353,10 @@
                 <g>
                   <circle class="veh-pulse" r="22" fill="#ffb400"/>
                   <circle r="16" fill="#ffb400" opacity="0.24"/>
-                  <use href="#car" transform="scale(1.1)" style="color:#ffb400"/>
+                  <use href="#car" transform="scale(1.25)" style="color:#ffb400"/>
                   <g transform="translate(0, -21)">
-                    <rect x="-31" y="-9" width="62" height="16" rx="4" fill="#ffb400" stroke="#06142e" stroke-width="1.4"/>
-                    <text x="0" y="2" text-anchor="middle" font-size="8.5" font-weight="900" fill="#06142e">79B-012.34</text>
+                    <rect x="-36" y="-9" width="72" height="16" rx="4" fill="#ffb400" stroke="#06142e" stroke-width="1.4"/>
+                    <text x="0" y="2" text-anchor="middle" font-size="10" font-weight="900" fill="#06142e">79B-012.34</text>
                   </g>
                   <animateMotion id="animMain" dur="11s" repeatCount="indefinite" rotate="auto">
                     <mpath href="#route-main"/>
@@ -2469,7 +2408,7 @@
                 </div>
                 <div class="cam-meta">
                   <div>Khoang khách: 24/29 hành khách &bull; Dây an toàn: OK</div>
-                  <div style="color:#38bdf8">Truyền dữ liệu: Máy chủ Cục CSGT (QCVN 06:2024)</div>
+                  <div style="color:#38bdf8">Truyền dữ liệu: Máy chủ Cục CSGT (QCVN 06:2024/BCA)</div>
                 </div>
               </div>
             </div>
@@ -2508,7 +2447,7 @@
 <!-- ================= STATS BAR ================= -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b>QCVN 06:2024</b><span>Hợp quy Bộ Công an</span></div>
+    <div class="stat"><b>QCVN 06:2024/BCA</b><span>Hợp quy Bộ Công an</span></div>
     <div class="stat"><b>72 giờ+</b><span>Lưu trữ video giám sát xe</span></div>
     <div class="stat"><b>03 trạm</b><span>Bảo hành tại Khánh Hòa</span></div>
     <div class="stat"><b>4.9 / 5 ★</b><span>128+ đánh giá Google Maps</span></div>
@@ -2521,7 +2460,7 @@
     <div class="head">
       <div>
         <span class="label">Motion Film &bull; Giới thiệu dịch vụ</span>
-        <h2>Video giới thiệu giải pháp giám sát xe chuẩn QCVN 06:2024/BCA</h2>
+        <h2>Giới thiệu giải pháp giám sát xe chuẩn QCVN 06:2024/BCA</h2>
       </div>
       <p>Trải nghiệm phim đồ họa chuyển động (Motion Film 60FPS) kết hợp thuyết minh AI Tiếng Việt &amp; nhạc nền tổng hợp: Tóm tắt trọn bộ quy định pháp lý, công nghệ truyền dữ liệu Cục CSGT và hệ thống 3 trạm bảo hành 114 Vạn Phú Khánh trong 49 giây.</p>
     </div>
@@ -2732,7 +2671,7 @@
             <div class="md-big-play-btn" aria-label="Phát video giới thiệu dịch vụ">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </div>
-            <div class="md-play-hint">▶ Bấm để phát Video Giới Thiệu Dịch Vụ (Thuyết minh AI &amp; Nhạc nền · 49s)</div>
+            <div class="md-play-hint">▶ Bấm để phát Giới Thiệu Dịch Vụ (Thuyết minh AI &amp; Nhạc nền · 49 giây)</div>
           </div>
         </div>
       </div>
@@ -2814,10 +2753,10 @@
 
       <div class="lookup-search-row">
         <div class="lookup-input-wrap">
-          <input type="search" id="lookupInput" class="lookup-input" placeholder="🔍 Tra cứu nhanh: gõ loại xe (16 chỗ, đầu kéo, hợp đồng) hoặc từ khóa (QCVN 06, 72 giờ, phù hiệu, Nha Trang)..." aria-label="Nhập từ khóa tra cứu quy định và thiết bị giám sát xe">
+          <input type="search" id="lookupInput" class="lookup-input" placeholder="🔍 Tra cứu nhanh: gõ loại xe (16 chỗ, đầu kéo, hợp đồng) hoặc từ khóa (QCVN 06:2024/BCA, 72 giờ, phù hiệu, Nha Trang)..." aria-label="Nhập từ khóa tra cứu quy định và thiết bị giám sát xe">
         </div>
         <div class="lookup-tags" aria-label="Từ khóa tra cứu phổ biến">
-          <button type="button" class="lookup-tag" data-kw="QCVN 06:2024">QCVN 06:2024</button>
+          <button type="button" class="lookup-tag" data-kw="QCVN 06:2024/BCA">QCVN 06:2024/BCA</button>
           <button type="button" class="lookup-tag" data-kw="08 chỗ">Xe ≥ 08 chỗ</button>
           <button type="button" class="lookup-tag" data-kw="72 giờ">Lưu trữ 72 giờ</button>
           <button type="button" class="lookup-tag" data-kw="ngủ gật">Cảnh báo AI ngủ gật</button>
@@ -2990,11 +2929,11 @@
       <p>Đội ngũ kỹ thuật 114 Vạn Phú Khánh thi công tận bãi xe, gọn gàng, an toàn điện và không làm gián đoạn lịch trình khai thác của doanh nghiệp.</p>
     </div>
     <div class="steps">
-      <div class="s"><div class="sq">01</div><h4>Tư vấn quy định</h4><p>Kiểm tra loại phương tiện và xác định cấu hình giám sát xe bắt buộc.</p></div>
-      <div class="s"><div class="sq">02</div><h4>Báo giá minh bạch</h4><p>Báo giá trọn gói thiết bị, thuê bao máy chủ và ưu đãi theo số lượng xe.</p></div>
-      <div class="s"><div class="sq">03</div><h4>Lắp đặt tận nơi</h4><p>Kỹ thuật viên lắp đặt tận nơi tại Nha Trang và toàn tỉnh Khánh Hòa.</p></div>
-      <div class="s"><div class="sq">04</div><h4>Kích hoạt &amp; Hồ sơ</h4><p>Đồng bộ dữ liệu Cục CSGT, bàn giao tài khoản giám sát xe và giấy hợp quy.</p></div>
-      <div class="s"><div class="sq">05</div><h4>Bảo hành 24/7</h4><p>Hỗ trợ kỹ thuật xuyên suốt tại 3 trạm bảo hành thuộc Vạn Phú Khánh.</p></div>
+      <div class="s"><div class="sq">01</div><h3>Tư vấn quy định</h3><p>Kiểm tra loại phương tiện và xác định cấu hình giám sát xe bắt buộc.</p></div>
+      <div class="s"><div class="sq">02</div><h3>Báo giá minh bạch</h3><p>Báo giá trọn gói thiết bị, thuê bao máy chủ và ưu đãi theo số lượng xe.</p></div>
+      <div class="s"><div class="sq">03</div><h3>Lắp đặt tận nơi</h3><p>Kỹ thuật viên lắp đặt tận nơi tại Nha Trang và toàn tỉnh Khánh Hòa.</p></div>
+      <div class="s"><div class="sq">04</div><h3>Kích hoạt &amp; Hồ sơ</h3><p>Đồng bộ dữ liệu Cục CSGT, bàn giao tài khoản giám sát xe và giấy hợp quy.</p></div>
+      <div class="s"><div class="sq">05</div><h3>Bảo hành 24/7</h3><p>Hỗ trợ kỹ thuật xuyên suốt tại 3 trạm bảo hành thuộc Vạn Phú Khánh.</p></div>
     </div>
   </div>
 </section>
@@ -3133,37 +3072,6 @@
   </div>
 </footer>
 
-<!-- ================= BAOYU-DESIGN IN-PAGE TWEAKS CONTROL ================= -->
-<div class="tweaks-wrap">
-  <div class="tweaks-panel" id="tweaksPanel" role="region" aria-label="Tùy chỉnh giao diện">
-    <div class="tweaks-title">
-      <span>Tùy chỉnh hiển thị (Tweaks)</span>
-      <button type="button" id="tweaksCloseBtn" aria-label="Đóng bảng tùy chỉnh" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:800">&times;</button>
-    </div>
-    <div class="tweak-group">
-      <label for="twTheme">Phong cách màu sắc (Theme)</label>
-      <select id="twTheme">
-        <option value="navy-neon">Navy Neon (Mặc định)</option>
-        <option value="editorial-light">Editorial Light (Sáng - Thanh lịch)</option>
-        <option value="bronze-heritage">Bronze Heritage (Đồng Đông Sơn)</option>
-      </select>
-    </div>
-    <div class="tweak-group">
-      <label for="twDrum">Độ sáng Trống Đồng Neon (Không xoay)</label>
-      <select id="twDrum">
-        <option value="normal">Tiêu chuẩn (Đứng yên)</option>
-        <option value="vibrant">Rực rỡ (High Glow)</option>
-        <option value="subtle">Dịu nhẹ (Subtle)</option>
-        <option value="hidden">Ẩn họa tiết</option>
-      </select>
-    </div>
-  </div>
-  <button type="button" class="tweaks-toggle" id="tweaksToggleBtn">
-    <svg class="ico" aria-hidden="true" style="width:16px;height:16px;color:var(--amber)"><use href="#i-tool"/></svg>
-    <span>Tweaks</span>
-  </button>
-</div>
-
 <!-- ================= MOBILE FIXED BAR ================= -->
 <div class="m-bar">
   <a href="tel:0585114114"><svg class="ico"><use href="#i-phone"/></svg>Gọi 0585.114.114</a>
@@ -3171,7 +3079,7 @@
 </div>
 
 <script>
-  // 1. Đóng/mở menu di động (với thuộc tính inert chuẩn HTML) & bảng Tweaks
+  // 1. Đóng/mở menu di động (với thuộc tính inert chuẩn HTML)
   function toggleMenu(open) {
     var drawer = document.getElementById('drawer');
     var burgerBtn = document.getElementById('burgerBtn');
@@ -3189,18 +3097,10 @@
     if (!open && burgerBtn) burgerBtn.focus();
   }
 
-  function toggleTweaks(force) {
-    var panel = document.getElementById('tweaksPanel');
-    if (!panel) return;
-    var next = typeof force === 'boolean' ? force : !panel.classList.contains('open');
-    panel.classList.toggle('open', next);
-  }
-
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       var drawer = document.getElementById('drawer');
       if (drawer && drawer.classList.contains('open')) toggleMenu(false);
-      toggleTweaks(false);
     }
     // Phím tắt "/" để nhảy nhanh vào ô Tra cứu quy định & thiết bị
     if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
@@ -3430,20 +3330,6 @@
       }, { capture: true });
     }
 
-    // Điều khiển Tweaks Panel (Theme & Độ sáng Trống Đồng tĩnh)
-    var twTheme = document.getElementById('twTheme');
-    var twDrum = document.getElementById('twDrum');
-    if (twTheme) {
-      twTheme.addEventListener('change', function () {
-        document.documentElement.setAttribute('data-theme', twTheme.value);
-      });
-    }
-    if (twDrum) {
-      twDrum.addEventListener('change', function () {
-        document.body.setAttribute('data-drum-mode', twDrum.value);
-      });
-    }
-
     // =========================================================================
     // 3. MOTION-DIRECTOR ENGINE: PURE FUNCTION OF TIME render(t) + AUDIO SYNTH
     // =========================================================================
@@ -3455,7 +3341,7 @@
           { t0: 0.00, t1: 6.39, html: 'Từ năm 2025, mọi xe kinh doanh vận tải bắt buộc trang bị <em>thiết bị giám sát hành trình</em>' },
           { t0: 6.39, t1: 9.47, html: 'và camera hợp quy Bộ Công An <em>QCVN 06:2024/BCA</em>.' }
         ],
-        ttsText: 'Từ năm 2025, mọi xe kinh doanh vận tải bắt buộc trang bị thiết bị giám sát hành trình và camera hợp quy Bộ Công An QCVN 06:2024.'
+        ttsText: 'Từ năm 2025, mọi xe kinh doanh vận tải bắt buộc trang bị thiết bị giám sát hành trình và camera hợp quy Bộ Công An QCVN 06:2024/BCA.'
       },
       {
         idx: 1, id: 's02', start: 9.47, end: 18.20, audioFile: 'voiceover_vpk/s02.mp3',
@@ -3891,8 +3777,6 @@
     var mdCcBtn = document.getElementById('mdCcBtn');
     var mdFullscreenBtn = document.getElementById('mdFullscreenBtn');
     var mdPlayToggleBtn = document.getElementById('mdPlayToggleBtn');
-    var tweaksToggleBtn = document.getElementById('tweaksToggleBtn');
-    var tweaksCloseBtn = document.getElementById('tweaksCloseBtn');
 
     if (heroWatchVideoBtn) {
       heroWatchVideoBtn.addEventListener('click', function () {
@@ -3907,8 +3791,6 @@
     if (mdFullscreenBtn) mdFullscreenBtn.addEventListener('click', function () { window.vpkFullscreen(); });
     if (mdPlayOverlay) mdPlayOverlay.addEventListener('click', function () { window.vpkMotionPlay(true); });
     if (mdPlayToggleBtn) mdPlayToggleBtn.addEventListener('click', function () { window.vpkMotionPlay(); });
-    if (tweaksToggleBtn) tweaksToggleBtn.addEventListener('click', function () { toggleTweaks(); });
-    if (tweaksCloseBtn) tweaksCloseBtn.addEventListener('click', function () { toggleTweaks(false); });
     chapBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         window.vpkSeekTo(btn.getAttribute('data-t'));
